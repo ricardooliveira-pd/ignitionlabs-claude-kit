@@ -2,7 +2,7 @@
 
 Um servidor MCP na Vercel que expõe o Jev ao Claude como três ferramentas. Como o conector fica ligado à conta, a mesma instalação serve ao Claude no navegador, no app desktop, no celular e no Claude Code logado na mesma conta.
 
-> **Código:** repositório `jev-mcp`. ⚠️ **Pendente:** o repositório ainda é privado. Antes de oferecer esta peça a um cliente, ele precisa ser publicado ou copiado para este kit.
+> **Código:** a pasta [`conector-mcp/`](conector-mcp/) (Next.js na Vercel). Detalhes técnicos, limiares e testes estão no [README dela](conector-mcp/README.md).
 
 **Testado em:** a confirmar.
 
@@ -22,7 +22,7 @@ Não compartilhe o seu servidor nem o seu token com o cliente. Cada instalação
 
 ## Instalação
 
-1. **Copie o código** do repositório `jev-mcp` para uma conta GitHub do cliente e conecte essa conta à Vercel.
+1. **Copie a pasta `conector-mcp/`** para um repositório do cliente (ou rode a partir de uma cópia local) e vincule à Vercel com `vercel link`. Antes, confira localmente: `npm ci`, `npm run build` e `npm test` (usa uma TypeSafe simulada, sem chave).
 2. **Crie as duas variáveis** em Production, como secretas. Nunca coloque os valores no repositório.
 
    | Variável | Valor |
@@ -74,4 +74,4 @@ Ajustáveis por variável de ambiente na Vercel (vale depois de um novo deploy):
 | `jev_noul` | `JEV_THRESHOLD_NOUL` | 0.75 |
 | `jev_score` | `JEV_THRESHOLD_SCORE` | 0.65 |
 
-Os padrões vêm do plugin público `claude-jev` (MIT), no qual os nomes e as entradas destas ferramentas se baseiam. Valide com casos do cliente antes de mudar.
+Os padrões vêm do plugin público `claude-openjev` (MIT), do qual vieram os nomes, as entradas e o gate destas ferramentas (aviso de licença em [`conector-mcp/THIRD-PARTY.md`](conector-mcp/THIRD-PARTY.md)). Valide com casos do cliente antes de mudar.
