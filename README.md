@@ -1,0 +1,27 @@
+# Ignition Labs · Claude Kit
+
+Guias, hooks e plugins para organizar o uso do Claude (Claude Code, Cowork, Claude no celular) com **engenharia de contexto**: dar ao Claude, na hora certa, só o que ele precisa para trabalhar bem.
+
+Tudo aqui foi usado em trabalho real antes de entrar no kit. Quando uma peça ainda está em teste, o item avisa.
+
+## Como usar com um cliente
+
+1. Na máquina do cliente, abra o Claude Code numa pasta de trabalho.
+2. Peça: *"Leia https://github.com/ricardooliveira-pd/ignitionlabs-claude-kit e siga o AVALIAR.md."*
+3. O Claude do cliente faz um inventário **somente leitura** do ambiente, faz algumas perguntas e entrega uma recomendação do que vale instalar.
+4. Nada é instalado sem um OK explícito, item por item.
+
+## O que tem aqui
+
+| Pasta / arquivo | Conteúdo |
+|---|---|
+| [`AVALIAR.md`](AVALIAR.md) | Roteiro que o Claude do cliente segue para avaliar o que aproveitar |
+| [`CATALOGO.md`](CATALOGO.md) | Cada peça do kit: problema que resolve, pré-requisitos, sistema, custo e risco |
+| [`guias/`](guias/) | Passo a passo de instalação e uso |
+| [`jev/`](jev/) | Julgamentos rápidos do TypeSafe Jev no Claude: hooks do Claude Code e conector MCP |
+
+## Regras do kit
+
+- **Nenhum dado de cliente entra neste repositório.** Nada de CPF, folha, processo, nome de colaborador ou prompt real.
+- **Nenhuma chave ou token.** Cada instalação usa a própria chave, guardada na máquina e nunca no Git.
+- Peça nova entra primeiro em modo de teste (só registra), e só passa a agir depois de medida.

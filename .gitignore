@@ -1,0 +1,13 @@
+# Nunca versionar
+.env
+*.local.*
+storage_state.json
+
+# Gerados pelos hooks do Jev na máquina
+jev/hooks/logs/
+jev/hooks/compact/
+jev/hooks/config.json
+jev/hooks/roster.json
+jev/hooks/skill-audit.md
+__pycache__/
+.DS_Store
