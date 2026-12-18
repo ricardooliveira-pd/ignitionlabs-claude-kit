@@ -1,0 +1,8 @@
+{
+  "escritorio": "Nome do Escritório",
+  "suporte": "a pessoa responsável pela TI",
+  "raiz": "Z:/CLAUDE",
+  "departamentos": {
+    "Equipe": { "pasta": "Equipe", "dashboard": "" }
+  }
+}

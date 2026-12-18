@@ -25,6 +25,7 @@ Rode o que se aplicar ao sistema e anote o resultado:
 | MCPs conectados | `claude mcp list` | `claude mcp list` |
 | Instruções globais | existe `~/.claude/CLAUDE.md`? quantas linhas? | existe `$HOME\.claude\CLAUDE.md`? |
 | Skills instaladas | `ls ~/.claude/skills` | `dir $HOME\.claude\skills` |
+| Mods instalados | valor de `env.CLAUDE_CODE_PLUGIN_DIRS` em `~/.claude/settings.json` | idem em `$HOME\.claude\settings.json` |
 | Hooks configurados | chave `hooks` em `~/.claude/settings.json` (só os nomes dos eventos) | idem em `$HOME\.claude\settings.json` |
 | Python | `python3 --version` | `python --version` |
 | uv | `uv --version` | `uv --version` |

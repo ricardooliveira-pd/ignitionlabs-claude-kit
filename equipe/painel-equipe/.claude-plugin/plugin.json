@@ -1,0 +1,7 @@
+{
+  "name": "painel-equipe",
+  "version": "0.1.0",
+  "author": { "name": "Ricardo Oliveira" },
+  "description": "Painel da equipe no Claude Code: primeiros passos, pasta e tipo de tarefa, ações prontas, aprendizados, feedback e dashboard do departamento.",
+  "types": "./types/index.d.ts"
+}

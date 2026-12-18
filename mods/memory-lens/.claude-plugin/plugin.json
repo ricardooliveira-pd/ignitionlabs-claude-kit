@@ -1,0 +1,1 @@
+{ "name": "memory-lens", "version": "0.1.0", "author": { "name": "Ricardo Oliveira" }, "description": "Painel que mostra quais memórias, notas do vault e skills foram usadas na sessão, sem custo de tokens", "types": "./types/index.d.ts" }

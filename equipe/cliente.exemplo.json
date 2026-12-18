@@ -1,0 +1,12 @@
+{
+  "escritorio": "Nome do Escritório",
+  "suporte": "a pessoa responsável pela TI",
+  "raiz": "Z:/CLAUDE",
+  "clientes": "empresas de pequeno e médio porte",
+  "logo_claro": "",
+  "logo_escuro": "",
+  "departamentos": {
+    "Fiscal": { "pasta": "Fiscal", "dashboard": "" },
+    "Departamento Pessoal": { "pasta": "DP", "dashboard": "" }
+  }
+}

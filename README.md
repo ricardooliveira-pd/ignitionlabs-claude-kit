@@ -19,6 +19,8 @@ Tudo aqui foi usado em trabalho real antes de entrar no kit. Quando uma peça ai
 | [`CATALOGO.md`](CATALOGO.md) | Cada peça do kit: problema que resolve, pré-requisitos, sistema, custo e risco |
 | [`guias/`](guias/) | Passo a passo de instalação e uso |
 | [`jev/`](jev/) | Julgamentos rápidos do TypeSafe Jev no Claude: hooks do Claude Code e conector MCP |
+| [`mods/`](mods/) | Mods do Claude Code: quadro de tarefas e painel de memórias usadas |
+| [`equipe/`](equipe/) | Kit para equipes: painel do departamento, dashboard de tarefas e base de conhecimento na rede |
 
 ## Regras do kit
 

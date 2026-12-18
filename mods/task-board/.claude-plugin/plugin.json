@@ -1,0 +1,7 @@
+{
+  "name": "task-board",
+  "version": "0.1.0",
+  "author": { "name": "Ricardo Oliveira" },
+  "description": "Quadro de tarefas acima do prompt: lista, expande, reordena, planeja cada tarefa com o TypeSafe e gera resumo exportável ao concluir.",
+  "types": "./types/index.d.ts"
+}

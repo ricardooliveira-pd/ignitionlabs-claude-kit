@@ -1,0 +1,456 @@
+<title>Tarefas __DEPARTAMENTO__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: resumo do mês no topo, lista de tarefas como peça principal, rotinas e regras abaixo. Cores e fontes neutras: troque os tokens abaixo pela identidade do cliente. */
+:root{
+  --bg:#F7F7F5; --card:#FFFFFF; --tint:#EFEFEC; --hover:#FAFAF9; --ink:#1F1F1F; --muted:#4D4D4D; --soft:#6B6B6B;
+  --border:#DDDDD8; --accent:#2F4B7C; --on-accent:#FFFFFF; --av:#5E5E5E;
+  --ok:#2F7A44; --warn:#9A6B00; --crit:#C0262D; --info:#3A6EA5; --send:#7A5AA6;
+  --warn-bg:#FBF3E0; --crit-bg:#FBE9E9; --ai-bg:#EEF1F7; --ai-fg:#3A5683; --rot-bg:#F1E6C8; --rot-fg:#6B5200;
+  --display:system-ui,-apple-system,"Segoe UI",sans-serif; --body:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#161718; --card:#1F2022; --tint:#28292B; --hover:#232426; --ink:#F2F2F2; --muted:#D0D0D0; --soft:#A0A0A0;
+  --border:#3A3B3D; --accent:#9DB4E0; --on-accent:#161718; --av:#777777;
+  --ok:#86C79A; --warn:#E3B95A; --crit:#F08A85; --info:#8DB3E0; --send:#B9A0DD;
+  --warn-bg:#3A2F17; --crit-bg:#3D2222; --ai-bg:#26303F; --ai-fg:#A9C1E6; --rot-bg:#3A3118; --rot-fg:#E6C878;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#161718; --card:#1F2022; --tint:#28292B; --hover:#232426; --ink:#F2F2F2; --muted:#D0D0D0; --soft:#A0A0A0;
+  --border:#3A3B3D; --accent:#9DB4E0; --on-accent:#161718; --av:#777777;
+  --ok:#86C79A; --warn:#E3B95A; --crit:#F08A85; --info:#8DB3E0; --send:#B9A0DD;
+  --warn-bg:#3A2F17; --crit-bg:#3D2222; --ai-bg:#26303F; --ai-fg:#A9C1E6; --rot-bg:#3A3118; --rot-fg:#E6C878;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto;padding-block:20px 64px;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:21px;line-height:1.2} h2{font-size:16px} h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.soft{color:var(--soft);font-size:12.5px} .muted{color:var(--muted)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{height:26px;width:auto;display:block}
+.logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-l{display:none}:root:not([data-theme="light"]) .logo-d{display:block}}
+:root[data-theme="dark"] .logo-l{display:none}:root[data-theme="dark"] .logo-d{display:block}
+.brand .sep{width:1px;height:28px;background:var(--border)}
+.right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.month{display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:3px}
+.month button{background:none;border:0;border-radius:7px;width:30px;height:30px;font-size:16px;color:var(--muted)}
+.month button:hover{background:var(--tint)}
+.month span{min-width:132px;text-align:center;font-weight:600}
+.notice{background:var(--warn-bg);border:1px solid var(--warn);border-radius:12px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:grid;gap:4px;text-align:left}
+.kpi:hover{border-color:var(--soft)}
+.kpi .k{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.kpi b{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;font-family:var(--display)}
+.kpi[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.d-nao{background:var(--soft)} .d-andamento{background:var(--info)} .d-envio{background:var(--send)} .d-bloqueada{background:var(--warn)} .d-concluida{background:var(--ok)} .d-atraso{background:var(--crit)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px}
+.tasks-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 0}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:12px 18px 0;border-bottom:1px solid var(--border)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;font-size:13.5px;color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tab .n{font-size:11.5px;background:var(--tint);border-radius:999px;padding:0 7px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border)}
+.search{flex:1 1 220px;border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:7px 10px}
+.tog{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.tog[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 150px 96px 250px;gap:6px 16px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--hover)}
+@media (max-width:860px){.row{grid-template-columns:1fr}.acts{justify-content:flex-start!important}}
+.main{display:grid;gap:3px;min-width:0}
+.ttl{display:flex;align-items:center;gap:8px;min-width:0}
+.ttl button{background:none;border:0;padding:0;text-align:left;font-weight:600;font-size:14px}
+.ttl button:hover{text-decoration:underline}
+.sub{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted);align-items:center}
+.chip{font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--tint);color:var(--muted);white-space:nowrap}
+.chip.rot{background:var(--rot-bg);color:var(--rot-fg)}
+.chip.prev{background:var(--ai-bg);color:var(--ai-fg)}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0}
+.av{width:26px;height:26px;border-radius:50%;background:var(--av);color:var(--card);display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.av.none{background:none;border:1px dashed var(--soft);color:var(--soft)}
+.due{font-size:13px;display:grid}
+.due.late{color:var(--crit);font-weight:600}
+.due small{font-weight:400;font-size:11.5px}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:var(--card);border-radius:8px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.btn:hover{border-color:var(--soft)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.link{border:0;background:none;color:var(--muted);text-decoration:underline;padding:6px 4px}
+.btn.danger{color:var(--crit)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.status{font-size:12px;display:inline-flex;align-items:center;gap:6px;color:var(--muted);white-space:nowrap}
+.det{grid-column:1/-1;background:var(--tint);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:6px}
+@media (max-width:820px){.det{grid-template-columns:1fr}}
+.det ol{margin:0;padding-left:18px;display:grid;gap:3px;font-size:13px}
+.det .col{display:grid;gap:10px;align-content:start;min-width:0}
+.fld{display:grid;gap:4px;font-size:13px}
+.fld > span{color:var(--muted);font-size:12.5px}
+.fld input,.fld select,.fld textarea{width:100%;min-width:0;border:1px solid var(--border);background:var(--card);border-radius:8px;padding:7px 10px}
+.fld textarea{min-height:90px;resize:vertical;line-height:1.5}
+.inline{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.reply{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:13.5px}
+.ai-note{font-size:12px;color:var(--ai-fg)}
+.empty{padding:32px 18px;text-align:center;color:var(--muted);display:grid;gap:10px;justify-items:center}
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+@media (max-width:820px){.lower{grid-template-columns:1fr}}
+.lower .card{padding:16px 18px;display:grid;gap:12px;align-content:start}
+.rot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;align-items:center}
+.rot:last-child{border-bottom:0}
+.rules dl{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;margin:0;font-size:13px;color:var(--muted)}
+.rules dt{font-weight:600;color:var(--ink);display:flex;gap:7px;align-items:center}
+.rules dd{margin:0}
+@media (max-width:640px){.rules dl{grid-template-columns:1fr}}
+dialog{border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(560px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(20,15,10,.35)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 20px}
+.dlg-h{display:flex;justify-content:space-between;align-items:center}
+.dlg-h button{background:none;border:0;font-size:20px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.dlg-f{display:flex;justify-content:flex-end;gap:8px}
+.err{color:var(--crit);font-size:13px}
+.toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--card);padding:11px 14px;border-radius:10px;font-size:13px;max-width:360px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">__LOGO__<span class="sep" aria-hidden="true"></span><div><div class="soft">Tarefas do departamento</div><h1>__DEPARTAMENTO__</h1></div></div>
+    <div class="right">
+      <div class="month" role="group" aria-label="Mês"><button id="m-prev" aria-label="Mês anterior">‹</button><span id="m-lbl"></span><button id="m-next" aria-label="Próximo mês">›</button></div>
+      <button class="btn pri" id="nova">Nova tarefa</button>
+    </div>
+  </header>
+
+  <div class="notice" id="offline" hidden><span>Abra este dashboard no Claude, com a sua conta, para ver e editar as tarefas da equipe.</span></div>
+  <div class="notice" id="gerar" hidden><span id="gerar-t"></span><button class="btn pri" id="gerar-b">Criar as tarefas do mês</button></div>
+
+  <div class="kpis" id="kpis" role="group" aria-label="Resumo do mês"></div>
+
+  <section class="card" aria-labelledby="t-tar">
+    <div class="tasks-h"><h2 id="t-tar">Tarefas</h2><span class="soft" id="regra-mes"></span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Buscar por tarefa ou cliente" aria-label="Buscar">
+      <button class="tog" id="f-late" aria-pressed="false"><span class="dot d-atraso"></span>Só atrasadas</button>
+      <button class="tog" id="f-mine" aria-pressed="false">Só as minhas</button>
+      <button class="tog" id="f-free" aria-pressed="false">Sem responsável</button>
+    </div>
+    <div id="list"><div class="empty">Carregando as tarefas…</div></div>
+  </section>
+
+  <div class="lower">
+    <section class="card" aria-labelledby="t-rot">
+      <div class="inline" style="justify-content:space-between"><h2 id="t-rot">Rotinas</h2><span class="soft">Tarefas que se repetem. Viram tarefa na virada de cada mês.</span></div>
+      <div id="rotinas"></div>
+    </section>
+    <section class="card rules" aria-labelledby="t-reg">
+      <h2 id="t-reg">Como cada tarefa anda</h2>
+      <dl>
+        <dt><span class="dot d-nao"></span>Não iniciada</dt><dd>Chegou e ninguém assumiu. Quem clica em "Iniciar" vira o responsável.</dd>
+        <dt><span class="dot d-andamento"></span>Em andamento</dt><dd>Alguém está fazendo, com o Claude ou fora dele.</dd>
+        <dt><span class="dot d-envio"></span>Aguardando envio</dt><dd>O trabalho está pronto. Falta responder o cliente.</dd>
+        <dt><span class="dot d-bloqueada"></span>Bloqueada</dt><dd>Parada esperando algo de fora. O motivo fica registrado.</dd>
+        <dt><span class="dot d-concluida"></span>Concluída</dt><dd>Entregue e respondida.</dd>
+        <dt><span class="dot d-atraso"></span>Atrasada</dt><dd>Aviso, não etapa: prazo vencido e não concluída. Tarefa aberta de mês anterior aparece no mês atual.</dd>
+      </dl>
+    </section>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form method="dialog" class="dlg" id="form">
+    <div class="dlg-h"><h2 id="dlg-t">Nova tarefa</h2><button value="x" formnovalidate aria-label="Fechar">×</button></div>
+    <label class="fld"><span>O que precisa ser feito</span><input id="n-tit" required maxlength="140" placeholder="Ex.: Conciliação bancária de outubro"></label>
+    <div class="two">
+      <label class="fld"><span>Cliente</span><input id="n-cli" required maxlength="100" placeholder="Ex.: Associação Exemplo"></label>
+      <label class="fld"><span>Pedido por</span><input id="n-sol" maxlength="120" placeholder="Nome ou e-mail de quem pediu"></label>
+    </div>
+    <div class="two">
+      <label class="fld"><span>Como chegou</span><select id="n-ori"><option value="email">E-mail do cliente</option><option value="interno">Pedido interno</option><option value="rotina">Rotina do departamento</option></select></label>
+      <label class="fld"><span>Com que frequência</span><select id="n-freq"><option value="unica">Só desta vez</option><option value="mensal">Todo mês</option><option value="trimestral">A cada 3 meses</option><option value="semestral">A cada 6 meses</option><option value="anual">Uma vez por ano</option></select></label>
+    </div>
+    <div class="two">
+      <label class="fld" id="w-prazo"><span>Prazo</span><input id="n-prazo" type="date"></label>
+      <label class="fld" id="w-dia" hidden><span>Dia do prazo em cada mês</span><input id="n-dia" type="number" min="1" max="31" placeholder="Ex.: 10"></label>
+      <label class="fld" id="w-ini" hidden><span>Primeiro mês</span><input id="n-ini" type="month"></label>
+    </div>
+    <label class="fld"><span>Detalhes importantes</span><textarea id="n-det" maxlength="2000" placeholder="Arquivos de origem, pasta na rede, cuidados, quem confere. Sem CPF, salários ou nomes de funcionários dos clientes."></textarea></label>
+    <label class="inline" style="font-size:13.5px"><input type="checkbox" id="n-eu" checked>Eu assumo esta tarefa</label>
+    <div class="err" id="n-err" hidden></div>
+    <div class="dlg-f"><button class="btn" value="x" formnovalidate>Cancelar</button><button class="btn pri" value="ok" id="n-ok">Salvar</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DEPTO = "__DEPARTAMENTO__";
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const ST = {nao:"Não iniciada",andamento:"Em andamento",envio:"Aguardando envio",bloqueada:"Bloqueada",concluida:"Concluída"};
+const FREQ = {mensal:"Todo mês",trimestral:"A cada 3 meses",semestral:"A cada 6 meses",anual:"Uma vez por ano"};
+const PASSO = {mensal:1,trimestral:3,semestral:6,anual:12};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const hoje = () => { const d = new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const br = d => d ? d.slice(8,10)+"/"+d.slice(5,7) : "sem prazo";
+const ini = n => (n||"?").split(/\s+/).map(p => p[0]).join("").slice(0,2).toUpperCase();
+
+let db = null, user = null, eu = null, podeEscrever = true;
+let T = [], R = [], carregou = false;
+let mes = hoje().slice(0,7), aba = "abertas", aberta = null, fl = {q:"",late:false,mine:false,free:false};
+let nomes = {}, ui = {}; // ui[id] = {motivo, resposta, gerando, confirmaExcluir}
+
+function toast(m){ const el=$("#toast"); el.textContent=m; el.hidden=false; clearTimeout(toast.h); toast.h=setTimeout(()=>el.hidden=true,3200); }
+const late = t => t.status!=="concluida" && t.prazo && t.prazo < hoje();
+function doMes(t){
+  const ref = (t.prazo || t.mes || (t.criadaEm||"").slice(0,7) || mes).slice(0,7);
+  if (ref === mes) return true;
+  return mes === hoje().slice(0,7) && t.status !== "concluida" && ref < mes;
+}
+function ultimoDia(ym){ const [y,m]=ym.split("-").map(Number); return new Date(y,m,0).getDate(); }
+function prazoNoMes(r, ym){ return r.dia ? ym+"-"+pad(Math.min(Number(r.dia), ultimoDia(ym))) : ""; }
+function rotinaNoMes(r, ym){
+  if (r.pausada) return false;
+  const passo = PASSO[r.frequencia] || 1;
+  const [y0,m0] = (r.inicio || ym).split("-").map(Number), [y,m] = ym.split("-").map(Number);
+  const dif = (y*12+m) - (y0*12+m0);
+  return dif >= 0 && dif % passo === 0;
+}
+const idDaRotina = (r, ym) => "r_"+r.id+"_"+ym.replace("-","");
+const mesAtual = () => mes === hoje().slice(0,7);
+
+async function resolverNomes(ids){
+  ids = [...new Set(ids.filter(Boolean))].filter(id => id !== "Claude" && !(id in nomes));
+  if (!ids.length || !user) return;
+  try { const ps = await user.profiles(ids); ids.forEach(id => nomes[id] = (ps[id] && ps[id].name) || "Alguém"); } catch { ids.forEach(id => nomes[id] = "Alguém"); }
+  render();
+}
+const nomeDe = id => id ? (id === "Claude" ? "Claude" : id === eu ? "Você" : (nomes[id] || "…")) : "";
+
+function hist(t, txt){ return [...(t.hist||[]), {em:new Date().toISOString(), por:eu||"", txt}].slice(-30); }
+async function salvar(id, dados, msg){
+  if (!db) return;
+  try { await db.collection("tarefas").doc(id).update({...dados, atualizadaEm:new Date().toISOString()}); if (msg) toast(msg); }
+  catch (e) { toast(e && e.code === "permission_denied" ? "Você só pode ver este dashboard. Peça acesso de edição a quem o compartilhou." : "Não consegui salvar. Tente de novo."); }
+}
+
+// ---------- render ----------
+function render(){
+  const [y,m] = mes.split("-"); $("#m-lbl").textContent = MESES[+m-1][0].toUpperCase()+MESES[+m-1].slice(1)+" de "+y;
+  $("#regra-mes").textContent = mesAtual() ? "Prazos deste mês e tudo que ficou aberto de meses anteriores" : (mes > hoje().slice(0,7) ? "Previsão: rotinas do mês e tarefas já marcadas" : "Tarefas com prazo neste mês");
+  const V = T.filter(doMes);
+  const prev = previstas();
+  avisoGerar(prev);
+  kpis(V); tabs(V, prev); lista(V, prev); rotinas();
+}
+
+function previstas(){
+  if (mes < hoje().slice(0,7)) return [];
+  const ids = new Set(T.map(t => t.id));
+  return R.filter(r => rotinaNoMes(r, mes) && !ids.has(idDaRotina(r, mes))).map(r => ({id:idDaRotina(r,mes), titulo:r.titulo, cliente:r.cliente, prazo:prazoNoMes(r,mes), resp:r.resp||"", origem:"rotina", status:"prevista", rotina:r.id, frequencia:r.frequencia, detalhes:r.detalhes||""}));
+}
+function avisoGerar(prev){
+  const el = $("#gerar");
+  if (!prev.length || mes < hoje().slice(0,7) || !carregou){ el.hidden = true; return; }
+  el.hidden = false;
+  $("#gerar-t").textContent = prev.length === 1 ? "1 rotina prevista para este mês ainda não virou tarefa." : prev.length+" rotinas previstas para este mês ainda não viraram tarefas.";
+}
+
+function kpis(V){
+  const n = s => V.filter(t => t.status===s).length;
+  const k = [["nao","Não iniciadas",n("nao"),"d-nao"],["andamento","Em andamento",n("andamento"),"d-andamento",n("envio")?"+ "+n("envio")+" aguardando envio":""],["late","Atrasadas",V.filter(late).length,"d-atraso"],["bloqueada","Bloqueadas",n("bloqueada"),"d-bloqueada"],["concluida","Concluídas",n("concluida"),"d-concluida"]];
+  $("#kpis").innerHTML = k.map(([id,l,v,d,x]) => `<button class="kpi" data-k="${id}" aria-pressed="${id==="late"?fl.late:(aba===id&&!fl.late)}"><span class="k"><span class="dot ${d}"></span>${l}</span><b>${v}</b><span class="soft">${x||"&nbsp;"}</span></button>`).join("");
+  $("#kpis").querySelectorAll(".kpi").forEach(b => b.onclick = () => { const id=b.dataset.k; if(id==="late"){fl.late=true;aba="todas"}else{fl.late=false;aba=id} aberta=null; render(); });
+}
+function tabs(V, prev){
+  const c = s => V.filter(t => t.status===s).length;
+  const L = [["abertas","Abertas",V.filter(t=>t.status!=="concluida").length],["nao","Não iniciadas",c("nao")],["andamento","Em andamento",c("andamento")],["envio","Aguardando envio",c("envio")],["bloqueada","Bloqueadas",c("bloqueada")],["concluida","Concluídas",c("concluida")],["todas","Todas",V.length]];
+  if (prev.length) L.splice(1,0,["prevista","Previstas",prev.length]);
+  $("#tabs").innerHTML = L.map(([k,l,n]) => `<button class="tab" role="tab" data-k="${k}" aria-selected="${aba===k}">${l}<span class="n">${n}</span></button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { aba=b.dataset.k; fl.late=false; aberta=null; render(); });
+}
+
+function acoes(t){
+  if (t.status==="prevista") return mesAtual() ? `<button class="btn" data-a="gerarUma">Criar agora</button>` : `<span class="status">Vira tarefa na virada do mês</span>`;
+  if (t.status==="nao") return `<button class="btn pri" data-a="iniciar">Iniciar</button>`;
+  if (t.status==="andamento") return `<button class="btn pri" data-a="envio">Pronta para enviar</button><button class="btn" data-a="concluir">Concluir</button><button class="btn" data-a="bloq">Bloquear</button>`;
+  if (t.status==="envio") return `<button class="btn pri" data-a="enviada">Resposta enviada</button><button class="btn" data-a="voltar">Voltar</button>`;
+  if (t.status==="bloqueada") return `<button class="btn pri" data-a="retomar">Retomar</button>`;
+  return `<span class="status"><span class="dot d-concluida"></span>Concluída${t.concluidaEm?" em "+br(t.concluidaEm.slice(0,10)):""}</span>`;
+}
+
+function detalhe(t){
+  const u = ui[t.id] || {};
+  const h = (t.hist||[]).slice().reverse().map(x => `<li>${esc(br((x.em||"").slice(0,10)))} · ${esc(nomeDe(x.por)||"Claude")}: ${esc(x.txt)}</li>`).join("");
+  const prev = t.status === "prevista";
+  let dir = "";
+  if (u.motivo) dir += `<label class="fld"><span>Motivo do bloqueio</span><input id="mot-${t.id}" placeholder="Ex.: aguardando os extratos de outubro do cliente"></label><div class="inline"><button class="btn pri" data-a="bloqOk">Bloquear</button><button class="btn link" data-a="bloqX">Cancelar</button></div>`;
+  if (!prev && t.status!=="nao") dir += `<div class="fld"><span>Resposta para o cliente</span>${u.resposta?`<div class="reply" id="resp-${t.id}">${esc(u.resposta)}</div><span class="ai-note">Texto sugerido pelo Claude. Revise antes de enviar.</span><div class="inline"><button class="btn" data-a="copiar">Copiar texto</button><button class="btn link" data-a="sugerir">Sugerir outro</button></div>`:`<div class="inline"><button class="btn" data-a="sugerir" ${u.gerando?"disabled":""}>${u.gerando?"Escrevendo…":"Sugerir texto de resposta"}</button></div>`}</div>`;
+  const edit = prev ? "" : `
+    <label class="fld"><span>Prazo</span><input type="date" id="pz-${t.id}" value="${esc(t.prazo||"")}"></label>
+    <label class="fld"><span>Detalhes</span><textarea id="dt-${t.id}" maxlength="2000">${esc(t.detalhes||"")}</textarea></label>
+    <div class="inline"><button class="btn" data-a="editar">Salvar alterações</button>${t.resp===eu?`<button class="btn link" data-a="liberar">Deixar sem responsável</button>`:`<button class="btn link" data-a="assumir">Assumir</button>`}
+    ${u.confirmaExcluir?`<span class="err">Excluir de vez?</span><button class="btn danger" data-a="excluirOk">Sim, excluir</button><button class="btn link" data-a="excluirX">Não</button>`:`<button class="btn link danger" data-a="excluir">Excluir</button>`}</div>`;
+  return `<div class="det"><div class="col">
+      <div class="fld"><span>Pedido</span><div>${esc(t.origem==="email"?"E-mail do cliente":t.origem==="rotina"?"Rotina do departamento":"Pedido interno")}${t.solicitante?" · "+esc(t.solicitante):""}${t.frequencia&&t.frequencia!=="unica"?" · "+esc(FREQ[t.frequencia]||""):""}</div></div>
+      ${t.bloqueio && t.status==="bloqueada"?`<div class="fld"><span>Bloqueio</span><div>${esc(t.bloqueio)}</div></div>`:""}
+      ${prev?`<div class="fld"><span>Detalhes</span><div>${esc(t.detalhes||"—")}</div></div>`:edit}
+    </div><div class="col">${dir}${h?`<div class="fld"><span>Histórico</span><ol>${h}</ol></div>`:""}</div></div>`;
+}
+
+function lista(V, prev){
+  if (!carregou){ return; }
+  let L = aba==="prevista" ? prev : V.filter(t => aba==="todas" || (aba==="abertas" ? t.status!=="concluida" : t.status===aba));
+  if (fl.late) L = L.filter(late);
+  if (fl.mine) L = L.filter(t => t.resp===eu);
+  if (fl.free) L = L.filter(t => !t.resp);
+  if (fl.q) L = L.filter(t => ((t.titulo||"")+" "+(t.cliente||"")).toLowerCase().includes(fl.q));
+  L.sort((a,b) => (late(b)-late(a)) || ((a.prazo||"9") < (b.prazo||"9") ? -1 : 1));
+  ["late","mine","free"].forEach(k => $("#f-"+k).setAttribute("aria-pressed", fl[k]));
+  if (!L.length){
+    const vazio = !T.length && !R.length;
+    $("#list").innerHTML = `<div class="empty">${vazio?`<b>Nenhuma tarefa registrada ainda.</b><span>Cadastre a primeira com "Nova tarefa". Para o que se repete, escolha a frequência: a tarefa volta sozinha na previsão de cada mês.</span><button class="btn pri" data-a="novaVazia">Nova tarefa</button>`:`Nenhuma tarefa aqui${fl.late||fl.mine||fl.free||fl.q?" com estes filtros":""}.`}</div>`;
+    const b = $("#list [data-a=novaVazia]"); if (b) b.onclick = abrirNova;
+    return;
+  }
+  $("#list").innerHTML = L.map(t => `<div class="row" data-id="${esc(t.id)}">
+    <div class="main"><div class="ttl"><span class="dot d-${t.status==="prevista"?"nao":t.status}"></span><button data-a="abrir" aria-expanded="${aberta===t.id}">${esc(t.titulo)}</button></div>
+      <div class="sub"><span>${esc(t.cliente)}</span>${t.status==="prevista"?'<span class="chip prev">Prevista</span>':""}${t.origem==="rotina"||t.rotina?'<span class="chip rot">Rotina</span>':t.origem==="email"?'<span class="chip">E-mail</span>':'<span class="chip">Interno</span>'}${aba==="todas"||aba==="abertas"?`<span class="status">${ST[t.status]||""}</span>`:""}</div></div>
+    <div class="who">${t.resp?`<span class="av">${esc(ini(nomeDe(t.resp)))}</span><span>${esc(nomeDe(t.resp))}</span>`:'<span class="av none">?</span><span class="soft">Ninguém</span>'}</div>
+    <div class="due ${late(t)?"late":""}">${br(t.prazo)}${late(t)?"<small>atrasada</small>":t.prazo===hoje()?"<small>vence hoje</small>":""}</div>
+    <div class="acts">${podeEscrever?acoes(t):`<span class="status">${ST[t.status]||"Prevista"}</span>`}</div>
+    ${aberta===t.id?detalhe(t):""}</div>`).join("");
+  $("#list").querySelectorAll("[data-a]").forEach(b => b.onclick = ev => { ev.preventDefault(); const id=b.closest(".row").dataset.id; agir(id, b.dataset.a, L.find(x=>x.id===id)); });
+}
+
+function rotinas(){
+  if (!carregou){ $("#rotinas").innerHTML = ""; return; }
+  if (!R.length){ $("#rotinas").innerHTML = `<span class="soft">Nenhuma rotina ainda. Ao criar uma tarefa, escolha "Todo mês" ou outra frequência.</span>`; return; }
+  $("#rotinas").innerHTML = R.slice().sort((a,b)=>(a.titulo||"").localeCompare(b.titulo||"")).map(r => `<div class="rot" data-id="${esc(r.id)}"><div class="main"><b>${esc(r.titulo)}</b><span class="soft">${esc(r.cliente)} · ${esc(FREQ[r.frequencia]||"")}${r.dia?" · prazo dia "+esc(r.dia):""}${r.resp?" · "+esc(nomeDe(r.resp)):""}${r.pausada?" · pausada":""}</span></div>
+    ${podeEscrever?`<div class="inline"><button class="btn link" data-r="pausar">${r.pausada?"Retomar":"Pausar"}</button><button class="btn link danger" data-r="excluir">Excluir</button></div>`:""}</div>`).join("");
+  $("#rotinas").querySelectorAll("[data-r]").forEach(b => b.onclick = async () => {
+    const id = b.closest(".rot").dataset.id, r = R.find(x=>x.id===id); if (!r || !db) return;
+    try {
+      if (b.dataset.r==="pausar") await db.collection("rotinas").doc(id).update({pausada:!r.pausada});
+      else { await db.collection("rotinas").doc(id).delete(); toast("Rotina excluída. As tarefas já criadas continuam."); }
+    } catch { toast("Não consegui salvar. Tente de novo."); }
+  });
+}
+
+// ---------- ações ----------
+async function agir(id, a, t){
+  if (!t) return;
+  ui[id] = ui[id] || {};
+  const u = ui[id];
+  if (a==="abrir"){ aberta = aberta===id ? null : id; return render(); }
+  if (a==="gerarUma") return gerar([t]);
+  if (a==="iniciar") return salvar(id, {status:"andamento", resp:t.resp||eu, iniciadaEm:new Date().toISOString(), hist:hist(t,"iniciou")}, "Tarefa iniciada. Você é o responsável.");
+  if (a==="envio"){ aberta=id; u.resposta=""; await salvar(id, {status:"envio", hist:hist(t,"marcou como pronta para enviar")}, "Falta responder o cliente."); return; }
+  if (a==="enviada"||a==="concluir") return salvar(id, {status:"concluida", concluidaEm:new Date().toISOString(), hist:hist(t, a==="enviada"?"enviou a resposta ao cliente":"concluiu")}, "Tarefa concluída.");
+  if (a==="voltar") return salvar(id, {status:"andamento", hist:hist(t,"voltou para em andamento")});
+  if (a==="retomar") return salvar(id, {status:"andamento", bloqueio:"", hist:hist(t,"retomou")}, "Tarefa retomada.");
+  if (a==="bloq"){ u.motivo=true; aberta=id; render(); const i=document.getElementById("mot-"+id); if(i) i.focus(); return; }
+  if (a==="bloqX"){ u.motivo=false; return render(); }
+  if (a==="bloqOk"){ const v=(document.getElementById("mot-"+id)||{}).value||""; if(!v.trim()){ toast("Escreva o motivo do bloqueio."); return; } u.motivo=false; return salvar(id, {status:"bloqueada", bloqueio:v.trim(), hist:hist(t,"bloqueou: "+v.trim())}, "Tarefa bloqueada."); }
+  if (a==="assumir") return salvar(id, {resp:eu, hist:hist(t,"assumiu")}, "Você assumiu a tarefa.");
+  if (a==="liberar") return salvar(id, {resp:"", hist:hist(t,"deixou sem responsável")});
+  if (a==="editar"){ const pz=document.getElementById("pz-"+id).value, dt=document.getElementById("dt-"+id).value; return salvar(id, {prazo:pz, detalhes:dt, hist:hist(t,"editou prazo ou detalhes")}, "Alterações salvas."); }
+  if (a==="excluir"){ u.confirmaExcluir=true; return render(); }
+  if (a==="excluirX"){ u.confirmaExcluir=false; return render(); }
+  if (a==="excluirOk"){ try{ await db.collection("tarefas").doc(id).delete(); aberta=null; toast("Tarefa excluída."); }catch{ toast("Não consegui excluir."); } return; }
+  if (a==="sugerir") return sugerir(t);
+  if (a==="copiar"){ const txt=u.resposta||""; try{ await navigator.clipboard.writeText(txt); toast("Texto copiado."); }catch{ const el=document.getElementById("resp-"+id); if(el){ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Texto selecionado. Use Ctrl+C para copiar."); } } }
+}
+
+async function sugerir(t){
+  const u = ui[t.id] = ui[t.id] || {};
+  const sample = await claude.use("sample");
+  if (!sample){ toast("A sugestão de texto não está disponível nesta visualização."); return; }
+  u.gerando = true; render();
+  const situacao = t.status==="bloqueada" ? "A tarefa está parada esperando algo do cliente. O e-mail pede, com clareza, o que falta: "+(t.bloqueio||"")
+    : t.status==="concluida" ? "A tarefa foi concluída. O e-mail avisa o cliente e diz o que foi entregue."
+    : "O trabalho está pronto. O e-mail entrega o resultado ao cliente e diz o que foi feito.";
+  const pedido = `Você escreve e-mails de __ESCRITORIO__, departamento ${DEPTO}, para clientes (__CLIENTES__).
+Tom: cordial, direto e profissional. Frases curtas. Sem ponto de exclamação, sem emoji, sem adjetivos vagos. Trate por "você" ou pelo nome da entidade.
+Escreva só o corpo do e-mail, em português, com saudação e despedida curtas, assinado como "Equipe ${DEPTO} · __ESCRITORIO__". No máximo 120 palavras. Não invente números, datas ou documentos que não estejam nos dados.
+Situação: ${situacao}
+Dados da tarefa:
+- Tarefa: ${t.titulo}
+- Cliente: ${t.cliente}
+- Pedido por: ${t.solicitante||"não informado"}
+- Prazo: ${t.prazo?br(t.prazo):"sem prazo"}
+- Detalhes: ${(t.detalhes||"nenhum").slice(0,800)}`;
+  try { const r = await sample(pedido, {modelTier:"quick", cache:false}); u.resposta = (r.text||"").trim(); }
+  catch (e) { toast(e && e.code==="not_granted" ? "Sem permissão para sugerir texto." : "Não consegui sugerir agora. Tente em instantes."); }
+  u.gerando = false; render();
+}
+
+async function gerar(lista){
+  if (!db) return;
+  let n = 0;
+  for (const p of lista){
+    try { await db.collection("tarefas").doc(p.id).set({titulo:p.titulo, cliente:p.cliente, solicitante:"", origem:"rotina", rotina:p.rotina, frequencia:p.frequencia, status:"nao", prazo:p.prazo, mes, resp:p.resp, detalhes:p.detalhes, criadaEm:new Date().toISOString(), criadaPor:eu||"", hist:[{em:new Date().toISOString(), por:eu||"", txt:"criada pela rotina"}]}); n++; }
+    catch { toast("Não consegui criar todas. Tente de novo."); break; }
+  }
+  if (n) toast(n===1 ? "1 tarefa criada." : n+" tarefas criadas.");
+}
+
+// ---------- nova tarefa ----------
+function abrirNova(){
+  $("#form").reset(); $("#n-err").hidden = true; $("#n-ini").value = mes; ajustarFreq(); $("#dlg").showModal(); $("#n-tit").focus();
+}
+function ajustarFreq(){ const rec = $("#n-freq").value !== "unica"; $("#w-prazo").hidden = rec; $("#w-dia").hidden = !rec; $("#w-ini").hidden = !rec || $("#n-freq").value==="mensal"; if (rec) $("#n-ori").value="rotina"; }
+$("#n-freq").onchange = ajustarFreq;
+$("#nova").onclick = abrirNova;
+$("#form").addEventListener("submit", async ev => {
+  if (ev.submitter && ev.submitter.value !== "ok") return;
+  ev.preventDefault();
+  const tit=$("#n-tit").value.trim(), cli=$("#n-cli").value.trim(), freq=$("#n-freq").value;
+  const err = m => { $("#n-err").textContent=m; $("#n-err").hidden=false; };
+  if (!tit || !cli) return err("Preencha o que precisa ser feito e o cliente.");
+  if (!db) return err("Abra o dashboard no Claude para salvar.");
+  const base = {titulo:tit, cliente:cli, solicitante:$("#n-sol").value.trim(), origem:$("#n-ori").value, detalhes:$("#n-det").value.trim(), resp:$("#n-eu").checked?(eu||""):""};
+  $("#n-ok").disabled = true;
+  try {
+    if (freq === "unica"){
+      const pz = $("#n-prazo").value;
+      await db.collection("tarefas").add({...base, frequencia:"unica", status:"nao", prazo:pz, mes:(pz||mes).slice(0,7), criadaEm:new Date().toISOString(), criadaPor:eu||"", hist:[{em:new Date().toISOString(), por:eu||"", txt:"criou a tarefa"}]});
+      toast("Tarefa criada.");
+    } else {
+      const dia = Math.max(1, Math.min(31, Number($("#n-dia").value)||0)) || "";
+      const inicio = freq==="mensal" ? mes : ($("#n-ini").value || mes);
+      const ref = await db.collection("rotinas").add({titulo:tit, cliente:cli, frequencia:freq, dia, inicio, resp:base.resp, detalhes:base.detalhes, criadaEm:new Date().toISOString(), criadaPor:eu||""});
+      const r = {id:ref.id, titulo:tit, cliente:cli, frequencia:freq, dia, inicio, resp:base.resp, detalhes:base.detalhes};
+      if (mes >= hoje().slice(0,7) && rotinaNoMes(r, mes) && mesAtual()) await gerar([{id:idDaRotina(r,mes), titulo:tit, cliente:cli, prazo:prazoNoMes(r,mes), resp:base.resp, rotina:r.id, frequencia:freq, detalhes:base.detalhes}]);
+      else toast("Rotina criada. Ela aparece na previsão dos próximos meses.");
+    }
+    $("#dlg").close();
+  } catch (e) { err(e && e.code==="permission_denied" ? "Você só pode ver este dashboard. Peça acesso de edição a quem o compartilhou." : "Não consegui salvar. Tente de novo."); }
+  $("#n-ok").disabled = false;
+});
+
+// ---------- filtros e mês ----------
+$("#q").oninput = e => { fl.q = e.target.value.toLowerCase(); render(); };
+["late","mine","free"].forEach(k => $("#f-"+k).onclick = () => { fl[k] = !fl[k]; render(); });
+function mover(d){ const [y,m]=mes.split("-").map(Number); const dt=new Date(y,m-1+d,1); mes=dt.getFullYear()+"-"+pad(dt.getMonth()+1); aberta=null; if(mes>hoje().slice(0,7)&&aba!=="todas")aba="prevista"; else if(aba==="prevista")aba="abertas"; render(); }
+$("#m-prev").onclick = () => mover(-1); $("#m-next").onclick = () => mover(1);
+$("#gerar-b").onclick = () => gerar(previstas());
+
+// ---------- dados ----------
+render();
+(async () => {
+  [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+  if (!db){ $("#offline").hidden = false; $("#list").innerHTML = `<div class="empty">As tarefas aparecem aqui quando o dashboard é aberto no Claude.</div>`; $("#nova").disabled = true; return; }
+  if (user){ try { eu = (await user.me()).id || null; } catch {} let pode = null; try { pode = await user.can("data.write"); } catch {} if (pode === false){ podeEscrever = false; $("#nova").hidden = true; } }
+  db.collection("tarefas").onSnapshot(s => { T = s.docs.map(d => ({id:d.id, ...d.data()})); carregou = true; resolverNomes(T.flatMap(t => [t.resp, ...(t.hist||[]).map(h=>h.por)])); render(); },
+    () => { $("#list").innerHTML = `<div class="empty">Não consegui carregar as tarefas. Recarregue a página.</div>`; });
+  db.collection("rotinas").onSnapshot(s => { R = s.docs.map(d => ({id:d.id, ...d.data()})); resolverNomes(R.map(r=>r.resp)); render(); }, () => {});
+})();
+</script>
