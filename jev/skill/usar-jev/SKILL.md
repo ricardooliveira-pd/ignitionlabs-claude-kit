@@ -33,6 +33,20 @@ Tudo abaixo veio de testes reais com números. Onde algo não foi medido, está 
 - Seleção de trechos no /compact: com o trecho embutido, passaram a sobreviver os pedidos do usuário e um alerta de problema que antes caíam.
 - No conector MCP: uma chamada por item, com o item em `instructions` (ou no início do `state`) e o contexto comum no `state`.
 
+**Duas formas de pôr o item na pergunta.** Escolha pela necessidade, não por hábito:
+
+| Forma | Quando | Custo |
+|---|---|---|
+| **Um Choice** com as candidatas como opções (texto de cada uma na descrição da opção) | Escolher ou ordenar as melhores entre até algumas dezenas de candidatas | 1 pergunta |
+| **Um Noul por item**, com o item dentro da pergunta | Quando cada item precisa de uma nota própria: filtrar por limiar, guardar ou descartar, ou itens que não competem entre si | 1 pergunta por item |
+
+Num teste de busca (250 notas, 10 consultas com gabarito), as duas formas acertaram parecido. O Choice custou de 2 a 5 vezes menos tokens.
+
+**3.1.1 Filtro local antes do Jev.** Com muitos itens, um filtro barato no código (busca por palavras, metadados, regras) reduz a lista a umas 15–30 candidatas, e o Jev julga só essas. No mesmo teste, o filtro sozinho acertou de 7 a 9 das 10 consultas, e o Jev somou de 1 a 2 acertos por cima. Cuidados:
+- Se a candidata certa não passa pelo filtro, o Jev nunca a vê. Confira a cobertura do filtro com casos reais.
+- Não calibre o filtro (sinônimos, pesos) olhando as mesmas consultas que vão medir o resultado: o número sai otimista.
+- Se a API falhar, devolva o resultado do filtro.
+
 **3.2 Um critério por pergunta.** Um Noul só com vários critérios ("é decisão, ID, valor ou pendência, e não é narração?") guardou narração do tipo "vou tirar um screenshot". Separar em dois Nouls (é essencial? / é só narração passageira?) resolveu: 5 de 18 trechos guardados, todos úteis.
 
 **3.3 Exemplos nos critérios, nos idiomas do conteúdo.** Com exemplos só em português, narração em inglês escapava. Com exemplos verdadeiro/falso nas duas línguas e a frase "avalie o conteúdo, não o idioma", a narração zerou (32 → 22 trechos guardados).

@@ -53,8 +53,10 @@ const annotations = { readOnlyHint: true };
 
 const COMMON =
   "Jev judges, it does not write: use it to select, filter, rank or route, never to generate text. " +
-  "Put the item being judged inside `instructions` (one call per item), not as an index into `state` " +
+  "Put the item being judged inside the question, never as an index into `state` " +
   "(index lookups failed in tests: 2/10 vs 10/10 with the item embedded). Keep shared context in `state`. " +
+  "To pick or rank among candidates, one jev_choice with each candidate's text as an option is cheapest; " +
+  "use one jev_noul per item only when each item needs its own verdict. With many items, filter locally first and send only 15-30 candidates. " +
   "One criterion per call. Pass a pinned `model` (e.g. jev-1.14.0) when results must be reproducible. " +
   "Act alone only when `gated.action` is auto; on escalate, decide yourself or ask the user. " +
   "Never send personal data of third parties.";
