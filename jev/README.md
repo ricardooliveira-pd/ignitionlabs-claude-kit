@@ -6,6 +6,9 @@ O [Jev](https://docs.typesafe.ai), da TypeSafe, dá julgamentos rápidos e com p
 |---|---|---|
 | Hooks do Claude Code | Claude Code no computador | esta página |
 | Conector MCP remoto | Claude no navegador, no celular e no Claude Code | [conector-mcp.md](conector-mcp.md) |
+| Skill `usar-jev` | Claude Code (e qualquer Claude que leia skills) | [skill/usar-jev](skill/usar-jev/SKILL.md) |
+
+**Comece pela skill.** As ferramentas sozinhas não ensinam a perguntar. A skill reúne o que os testes mostraram: o item vai dentro da pergunta, um critério por pergunta, exemplos nos idiomas do conteúdo, como ler a confiança, como medir em modo sombra antes de ligar e o que não funcionou. Para instalar, copie `skill/usar-jev/` para `~/.claude/skills/usar-jev/`.
 
 ## Antes de instalar
 
@@ -74,3 +77,7 @@ Gera `~/.claude/jev/skill-audit.md`. Não altera nenhuma skill. Usa o `roster.py
 ## O que fica na máquina
 
 `logs/`, `compact/`, `config.json`, `roster.json` e `skill-audit.md` têm trechos de conversa e configuração da pessoa. Nunca vão para o Git (o `.gitignore` deste repositório já exclui).
+
+## O que ficou de fora do kit, e por quê
+
+O hook que sugeria a skill e as regras do `CLAUDE.md` a cada pedido **não está aqui**. Num replay de 444 pedidos, ele acertou ~15% das skills realmente usadas, mesmo depois de várias calibrações. A sugestão em turnos de continuação virava ruído, e cada regra precisou de um limiar próprio. Ele também depende das regras de quem o calibrou. Detalhes na seção 6 da [skill](skill/usar-jev/SKILL.md).
