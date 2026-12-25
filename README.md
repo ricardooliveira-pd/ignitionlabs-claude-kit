@@ -2,7 +2,7 @@
 
 Guias, hooks e plugins para organizar o uso do Claude (Claude Code, Cowork, Claude no celular) com **engenharia de contexto**: dar ao Claude, na hora certa, só o que ele precisa para trabalhar bem.
 
-Tudo aqui foi usado em trabalho real antes de entrar no kit. Quando uma peça ainda está em teste, o item avisa.
+Parte das peças já roda em trabalho real; outras ainda não foram comprovadas em uso. O [catálogo](CATALOGO.md) diz onde cada uma foi testada.
 
 ## Como usar com um cliente
 
