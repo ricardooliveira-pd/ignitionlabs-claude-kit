@@ -21,6 +21,7 @@ Parte das peças já roda em trabalho real; outras ainda não foram comprovadas 
 | [`jev/`](jev/) | Julgamentos rápidos do TypeSafe Jev no Claude: hooks do Claude Code e conector MCP |
 | [`mods/`](mods/) | Mods do Claude Code: quadro de tarefas e painel de memórias usadas |
 | [`sdr/`](sdr/) | Agente SDR (pré-vendas): guia de montagem em Markdown, PDF e Word, e a skill pronta para instalar |
+| [`atendimento-whatsapp/`](atendimento-whatsapp/) | Atendimento por WhatsApp com IA: guia de instalação e painel, pelo OpenWA ou pela API oficial |
 | [`equipe/`](equipe/) | Kit para equipes: painel do departamento, dashboard de tarefas e base de conhecimento na rede |
 
 ## Regras do kit

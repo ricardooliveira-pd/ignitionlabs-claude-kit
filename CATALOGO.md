@@ -15,6 +15,7 @@ Cada peça do kit numa linha de decisão. **Testado em** diz onde a peça já ro
 | [Mod memory-lens](mods/README.md) | Não saber quais memórias, notas e skills o Claude usou | Claude Code | macOS | Gratuito | Baixo: só lê o que já aconteceu na conversa |
 | [Kit de equipe](equipe/README.md) | Vários colaboradores no mesmo tipo de trabalho, com arquivos na rede | Claude Code em cada máquina, pasta de rede, Python 3 para gerar | Montado para um escritório (Windows); não comprovado em uso contínuo | Gratuito | Médio: muda o `settings.json` de cada máquina e depende da rede |
 | [Agente SDR](sdr/README.md) | Contatos que chegam sem resposta rápida e prospecção feita sem método, sem fonte e sem controle de quem pediu para sair | Claude com Cowork, Microsoft 365 ou Gmail, uma pessoa para revisar e enviar | macOS, com dados fictícios; não testado com caixa de e-mail real | Plano pago do Claude | Médio: lê e-mails e trata dados de contato. O envio precisa ficar bloqueado no conector |
+| [Atendimento por WhatsApp](atendimento-whatsapp/README.md) | Responder clientes pelo WhatsApp com IA, com a equipe acompanhando, aprovando e assumindo as conversas | Node.js 26, Claude Code; Docker e número secundário (OpenWA) ou conta na Meta (API oficial) | macOS, com dados fictícios. OpenWA com número real, em poucas mensagens; API oficial só com simulação | Uso do Claude; na API oficial, preços da Meta | Alto com o OpenWA: não é oficial e o número pode ser bloqueado. Versão de teste, sem senha |
 
 ## Como escolher
 

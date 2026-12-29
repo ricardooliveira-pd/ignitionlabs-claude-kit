@@ -1,0 +1,5 @@
+.env
+dados/
+openwa/.env
+oficial/.env
+.DS_Store
